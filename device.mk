@@ -77,5 +77,7 @@ PRODUCT_PACKAGES += \
 # Get non-open-source specific aspects
 $(call inherit-product, vendor/xiaomi/myron/myron-vendor.mk)
 
-# Dolby Atmos
+# Dolby Atmos. Use the hardware DMS from the vendor AIDL service and skip the
+# Lunaris legacy HIDL DMS (dmssp@2.0/dms360@2.0), not in the Android 17 FCM.
+TARGET_DOLBY_SKIP_LEGACY_DMS := true
 $(call inherit-product, vendor/lunaris/dolby/dolby.mk)
