@@ -1,5 +1,5 @@
-## Radio and DSP firmware from Redmi K90 Pro Max OS4.0.8.0.XPMCNXM.
-## Keep these partitions aligned with the OS4.0.8 audio/telephony vendor stack.
+## Radio and DSP firmware from POCO F8 Ultra global OS4.0.2.0.XPMMIXM.
+## Keep these partitions aligned with the OS4.0.2 audio/telephony vendor stack.
 ## Bootloader and security firmware are intentionally outside this update.
 
 # Radio and DSP firmware
