@@ -34,9 +34,9 @@ firmware de seguridad (que esta ROM no flashea) coincidan con el resto.
 | `vendor/xiaomi/myron-miuicamera` | `xt0032rus/proprietary_vendor_xiaomi_myron-miuicamera`, `inf` |
 | `vendor/lunaris/dolby` | `xt0032rus/vendor_lunaris_dolby`, `lineage-24.0` |
 | `hardware/xiaomi` | `xt0032rus/android_hardware_xiaomi`, `inf` (eSIM/EuiccGoogle, goodix_us2, touchfeature) |
-| `kernel/platform/kernel-6.12/vendor/xiaomi/sm8850` | `xt0032rus/android_kernel_xiaomi_sm8850`, `lineage-24.0` |
-| `kernel/platform/kernel-6.12/vendor/xiaomi/sm8850-modules` | `xt0032rus/android_kernel_xiaomi_sm8850-modules`, `lineage-24.0` |
-| `kernel/platform/kernel-6.12/vendor/xiaomi/sm8850-devicetrees` | `xt0032rus/android_kernel_xiaomi_sm8850-devicetrees`, `lineage-24.0` |
+| `kernel/platform/kernel-6.12/vendor/xiaomi/sm8850` | `davidferguss/android_kernel_xiaomi_sm8850`, `pixel17` |
+| `kernel/platform/kernel-6.12/vendor/xiaomi/sm8850-modules` | `davidferguss/android_kernel_xiaomi_sm8850-modules`, `pixel17` |
+| `kernel/platform/kernel-6.12/vendor/xiaomi/sm8850-devicetrees` | `davidferguss/android_kernel_xiaomi_sm8850-devicetrees`, `pixel17` |
 
 Los vendors de xt0032rus usan **git-lfs**: instalar `git-lfs` antes del sync.
 
@@ -44,11 +44,20 @@ Los vendors de xt0032rus usan **git-lfs**: instalar `git-lfs` antes del sync.
 
 ## Kernel: 6.12 QGKI desde source (Kleaf)
 
-Sin kernel precompilado (`TARGET_OPT_IN_OSS_KERNEL := true`). El GKI (`kernel/platform/kernel-6.12/common`)
-y las herramientas de Kleaf vienen del manifest `kernel-6.12.xml` de
+Sin kernel precompilado (`TARGET_OPT_IN_OSS_KERNEL := true`). Kernel propio en
+**`davidferguss/android_kernel_xiaomi_sm8850`** (+ `-devicetrees`, `-modules`), dos ramas:
+
+- **`pixel17`** (este build): base de **xt0032rus** en `vendor/xiaomi/sm8850`, con el revert del
+  commit UFS (que solo compila con el GKI de xt) para usar el GKI de AOSP.
+- **`lineage-24.0`**: base de **LineageOS** (`android_kernel_qcom_sm8850`) en `vendor/qcom/sm8850`,
+  con la capa de myron portada encima.
+
+El GKI (`kernel/platform/kernel-6.12/common`, `android16-6.12-2026-09`) y las herramientas de Kleaf
+vienen del manifest `kernel-6.12.xml` de
 [lolipuru/kernel-manifest-xm-8850](https://github.com/lolipuru/kernel-manifest-xm-8850)
-(`android16-6.12-2026-09`), copiado a `.repo/local_manifests/` (quitar la `s` suelta de la primera línea).
+(copiado a `.repo/local_manifests/`, quitando la `s` suelta de la primera línea).
 PixelOS no incluye ese snippet ni procesa `"type": "kernel"` en las dependencias.
+Compilado y verificado: `6.12.92-android16-6`, 625 módulos (tfa98xx, focaltech, xiaomi_touch, qts).
 
 Opcional: GKI con KernelSU-Next en `xt0032rus/kernel_platform_kernel-6.12_common`, rama `myron-ksu-next`.
 
