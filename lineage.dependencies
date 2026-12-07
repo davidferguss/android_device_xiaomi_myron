@@ -1,0 +1,27 @@
+[
+  {
+    "repository": "davidferguss/android_device_xiaomi_sm8850-common",
+    "target_path": "device/xiaomi/sm8850-common",
+    "branch": "lineage-24.0"
+  },
+  {
+    "repository": "davidferguss/android_device_xiaomi_myron-miuicamera",
+    "target_path": "device/xiaomi/myron-miuicamera",
+    "branch": "lineage-24.0"
+  },
+  {
+    "repository": "xt0032rus/proprietary_vendor_xiaomi_myron",
+    "target_path": "vendor/xiaomi/myron",
+    "branch": "inf"
+  },
+  {
+    "repository": "xt0032rus/proprietary_vendor_xiaomi_myron-miuicamera",
+    "target_path": "vendor/xiaomi/myron-miuicamera",
+    "branch": "inf"
+  },
+  {
+    "repository": "xt0032rus/android_kernel_xiaomi_myron-prebuilt",
+    "target_path": "kernel/xiaomi/myron-prebuilt",
+    "branch": "inf"
+  }
+]
