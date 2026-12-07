@@ -1478,6 +1478,11 @@ odm/etc/surfaceflinger/dolby_vision.cfg
 odm/vendor/etc/dolby_vision.cfg
 odm/vendor/persist/display/dolby_vision.cfg
 
+# Dolby Vision
+odm/bin/hw/dvs-aidl-service
+odm/etc/init/dvs-aidl-service.rc
+odm/etc/vintf/manifest/dvs-aidl-service.xml
+
 # Euicc - from blazer-user-17-CP2A.260805.005-15828068-release-keys
 
 # Fingerprint

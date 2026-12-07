@@ -18,3 +18,31 @@ ro.product.property_source_order=odm,vendor,product,system_ext,system
 
 # SKU
 import /odm/etc/odm_${ro.boot.hwc}.prop
+
+# Display (stock global OS4.0.2.0, keys read by vendor/odm blobs)
+ro.vendor.display.dolbyvision.support=true
+ro.vendor.display.adaptive_hdr.enable=true
+ro.vendor.display.adaptive_hdr2.enable=1
+ro.vendor.display.darkmode_dither.enable=true
+ro.vendor.display.dualDPU.support=nt72336
+ro.vendor.display.dynamic_pu.enable=true
+ro.vendor.display.framemaster.enable=true
+ro.vendor.display.qingshan_eyecare.enable=1
+vendor.display.antiaging_disable_cwb_downscaling_primary=1
+vendor.display.antiaging_service_retry_wait_time=10
+vendor.display.demura_long_timer=600000
+vendor.display.demura_primary_panel_override_high=8448
+vendor.display.demura_primary_panel_override_low=1134
+vendor.display.demura_recalib_timer=3600000
+vendor.display.demura_recalib_timer_divider=1
+vendor.display.demura_record_timer=1800000
+vendor.display.demura_short_timer=5000
+vendor.display.disable_ambient_hdr=1
+vendor.display.disable_cwb_downscale=1
+vendor.display.disable_system_load_check=1
+vendor.display.dpps_trigger_refresh_delay_frames=4
+vendor.display.enable_brightness_drm_prop=0
+vendor.display.enable_fp_monitor=1
+vendor.display.enable_spr=1
+vendor.display.enable_spr_bypass=1
+vendor.display.support_builtin_high_fps_when_pluggable_connected=0
