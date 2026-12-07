@@ -19,6 +19,10 @@ $(call inherit-product, vendor/custom/config/common_full_phone.mk)
 
 ## Device identifier
 PRODUCT_DEVICE := myron
+# Boot animation
+TARGET_SCREEN_HEIGHT := 2608
+TARGET_SCREEN_WIDTH := 1200
+
 PRODUCT_NAME := custom_myron
 PRODUCT_BRAND := Redmi
 PRODUCT_MODEL := 25102RKBEC

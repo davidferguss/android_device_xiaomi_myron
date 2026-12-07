@@ -14,7 +14,7 @@ include device/xiaomi/sm8850-common/BoardConfigCommon.mk
 include device/xiaomi/myron-miuicamera/BoardConfig.mk
 
 # Display
-TARGET_SCREEN_DENSITY := 520
+TARGET_SCREEN_DENSITY := 480
 
 # Device-specific modules
 BOARD_VENDOR_KERNEL_MODULES_LOAD += \
