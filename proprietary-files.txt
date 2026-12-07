@@ -1,4 +1,4 @@
-## Files are extracted from Redmi K90 Pro Max (OS4.0.8.0.XPMCNXM),
+## Files are extracted from POCO F8 Ultra global (OS4.0.2.0.XPMMIXM),
 ## except entries pinned to other versions as noted below.
 
 # ACDBs
@@ -1358,15 +1358,11 @@ odm/lib64/camera/com.qti.sensor.myron_ofilm_ov32d40_front_i.so
 odm/lib64/camera/com.qti.sensor.myron_semco_s5kjn5_tele_i.so
 odm/lib64/camera/com.qti.sensor.myron_sunny_ovx9500_wide_i.so
 odm/lib64/camera/com.qti.sensormodule.myron_aac_ov50m_ultra_i.bin
-odm/lib64/camera/com.qti.sensormodule.myron_aac_ovx9500_wide_ii.bin
-odm/lib64/camera/com.qti.sensormodule.myron_aac_s5kjn5_tele_ii.bin
 odm/lib64/camera/com.qti.sensormodule.myron_ofilm_ov32d40_front_i.bin
 odm/lib64/camera/com.qti.sensormodule.myron_semco_s5kjn5_tele_i.bin
 odm/lib64/camera/com.qti.sensormodule.myron_sunny_ovx9500_wide_i.bin
 odm/lib64/camera/com.qti.tuned.default.canoe.bin
 odm/lib64/camera/com.qti.tuned.myron_aac_ov50m_ultra_i.bin
-odm/lib64/camera/com.qti.tuned.myron_aac_ovx9500_wide_ii.bin
-odm/lib64/camera/com.qti.tuned.myron_aac_s5kjn5_tele_ii.bin
 odm/lib64/camera/com.qti.tuned.myron_ofilm_ov32d40_front_i.bin
 odm/lib64/camera/com.qti.tuned.myron_semco_s5kjn5_tele_i.bin
 odm/lib64/camera/com.qti.tuned.myron_sunny_ovx9500_wide_i.bin
