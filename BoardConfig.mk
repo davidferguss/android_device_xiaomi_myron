@@ -41,5 +41,7 @@ VENDOR_SECURITY_PATCH := $(PLATFORM_SECURITY_PATCH)
 
 # Inherit from the proprietary version
 include vendor/xiaomi/myron/BoardConfigVendor.mk
-# Dolby Atmos
+# Dolby Atmos (hardware DMS via the vendor AIDL service; skip Lunaris legacy HIDL DMS,
+# which is not in the Android 17 framework compatibility matrix)
+TARGET_DOLBY_SKIP_LEGACY_DMS := true
 include vendor/lunaris/dolby/BoardConfigDolby.mk
