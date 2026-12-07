@@ -4,6 +4,10 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+# Boot animation
+TARGET_SCREEN_HEIGHT := 2608
+TARGET_SCREEN_WIDTH := 1200
+
 # Inherit from products. Most specific first.
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
@@ -19,10 +23,6 @@ $(call inherit-product, vendor/custom/config/common_full_phone.mk)
 
 ## Device identifier
 PRODUCT_DEVICE := myron
-# Boot animation
-TARGET_SCREEN_HEIGHT := 2608
-TARGET_SCREEN_WIDTH := 1200
-
 PRODUCT_NAME := custom_myron
 PRODUCT_BRAND := Redmi
 PRODUCT_MODEL := 25102RKBEC
@@ -39,8 +39,8 @@ TARGET_SUPPORTS_QUICK_TAP := true
 TARGET_DISABLE_EPPE := true
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    BuildDesc="myron-user 17 CP2A.260605.016 OS4.0.8.0.XPMCNXM release-keys" \
-    BuildFingerprint=Redmi/myron/miproduct:17/CP2A.260605.016/OS4.0.8.0.XPMCNXM:user/release-keys \
+    BuildDesc="myron_global-user 17 CP2A.260605.016 OS4.0.2.0.XPMMIXM release-keys" \
+    BuildFingerprint=POCO/myron_global/myron:17/CP2A.260605.016/OS4.0.2.0.XPMMIXM:user/release-keys \
     DeviceName=myron \
     DeviceProduct=myron \
     SystemDevice=missi \
