@@ -18,10 +18,5 @@
     "repository": "xt0032rus/proprietary_vendor_xiaomi_myron-miuicamera",
     "target_path": "vendor/xiaomi/myron-miuicamera",
     "branch": "inf"
-  },
-  {
-    "repository": "xt0032rus/android_kernel_xiaomi_myron-prebuilt",
-    "target_path": "kernel/xiaomi/myron-prebuilt",
-    "branch": "inf"
   }
 ]
