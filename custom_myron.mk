@@ -11,21 +11,25 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 # MiuiCamera is supplied by the device; omit the common Aperture package.
 PRODUCT_NO_CAMERA := true
 
-# Inherit some common Lineage stuff.
-$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
-
 # Inherit from myron device.
 $(call inherit-product, device/xiaomi/myron/device.mk)
 
+# Inherit some common PixelOS stuff.
+$(call inherit-product, vendor/custom/config/common_full_phone.mk)
+
 ## Device identifier
 PRODUCT_DEVICE := myron
-PRODUCT_NAME := lineage_myron
+PRODUCT_NAME := custom_myron
 PRODUCT_BRAND := Redmi
 PRODUCT_MODEL := 25102RKBEC
 PRODUCT_MANUFACTURER := Xiaomi
 
 TARGET_BOOT_ANIMATION_RES := 1080
 TARGET_HAS_UDFPS := true
+
+# PixelOS extras
+TARGET_ENABLE_BLUR := true
+TARGET_SUPPORTS_QUICK_TAP := true
 
 # Some packages from the common are not available yet; do not fail the build on them.
 TARGET_DISABLE_EPPE := true
@@ -37,3 +41,5 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
     DeviceProduct=myron \
     SystemDevice=missi \
     SystemName=missi
+
+PRODUCT_GMS_CLIENTID_BASE := android-xiaomi

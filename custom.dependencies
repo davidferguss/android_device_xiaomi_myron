@@ -2,12 +2,12 @@
   {
     "repository": "davidferguss/android_device_xiaomi_sm8850-common",
     "target_path": "device/xiaomi/sm8850-common",
-    "branch": "lineage-24.0"
+    "branch": "pixel17"
   },
   {
     "repository": "davidferguss/android_device_xiaomi_myron-miuicamera",
     "target_path": "device/xiaomi/myron-miuicamera",
-    "branch": "lineage-24.0"
+    "branch": "pixel17"
   },
   {
     "repository": "xt0032rus/proprietary_vendor_xiaomi_myron",

@@ -5,9 +5,9 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/lineage_myron.mk
+    $(LOCAL_DIR)/custom_myron.mk
 
 COMMON_LUNCH_CHOICES := \
-    lineage_myron-user \
-    lineage_myron-userdebug \
-    lineage_myron-eng
+    custom_myron-user \
+    custom_myron-userdebug \
+    custom_myron-eng
