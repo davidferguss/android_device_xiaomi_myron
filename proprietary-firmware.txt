@@ -1,9 +1,47 @@
-## Radio and DSP firmware from POCO F8 Ultra global OS4.0.2.0.XPMMIXM.
-## Keep these partitions aligned with the OS4.0.2 audio/telephony vendor stack.
-## Bootloader and security firmware are intentionally outside this update.
+## Full firmware from POCO F8 Ultra global OS4.0.2.0.XPMMIXM
+## (fw_myron_myron_global-ota_full-OS4.0.2.0.XPMMIXM, anti_version 1).
+## Firmware and vendor blobs must come from the same build.
+## countrycode is intentionally left out so each device keeps its region.
+## Never import firmware with anti_version above 1 (see BoardConfig.mk).
 
-# Radio and DSP firmware
+firmware-update/abl.img:abl.img;AB
+firmware-update/aop.img:aop.img;AB
+firmware-update/aop_config.img:aop_config.img;AB
 firmware-update/bluetooth.img:bluetooth.img;AB
+firmware-update/cpucp.img:cpucp.img;AB
+firmware-update/cpucp_dtb.img:cpucp_dtb.img;AB
+firmware-update/dcp.img:dcp.img;AB
+firmware-update/devcfg.img:devcfg.img;AB
 firmware-update/dsp.img:dsp.img;AB
+firmware-update/featenabler.img:featenabler.img;AB
+firmware-update/hyp.img:hyp.img;AB
+firmware-update/hyp_ac_config.img:hyp_ac_config.img;AB
+firmware-update/idmanager.img:idmanager.img;AB
+firmware-update/imagefv.img:imagefv.img;AB
+firmware-update/keymaster.img:keymaster.img;AB
 firmware-update/modem.img:modem.img;AB
 firmware-update/modemfirmware.img:modemfirmware.img;AB
+firmware-update/multiimgqti.img:multiimgqti.img;AB
+firmware-update/pdp.img:pdp.img;AB
+firmware-update/pdp_cdb.img:pdp_cdb.img;AB
+firmware-update/pvmfw.img:pvmfw.img;AB
+firmware-update/qupfw.img:qupfw.img;AB
+firmware-update/secretkeeper.img:secretkeeper.img;AB
+firmware-update/shrm.img:shrm.img;AB
+firmware-update/soccp.img:soccp.img;AB
+firmware-update/soccp_dcd.img:soccp_dcd.img;AB
+firmware-update/soccp_debug.img:soccp_debug.img;AB
+firmware-update/spuservice.img:spuservice.img;AB
+firmware-update/tme_config.img:tme_config.img;AB
+firmware-update/tme_fw.img:tme_fw.img;AB
+firmware-update/tme_seq_patch.img:tme_seq_patch.img;AB
+firmware-update/tz.img:tz.img;AB
+firmware-update/tz_ac_config.img:tz_ac_config.img;AB
+firmware-update/tz_qti_config.img:tz_qti_config.img;AB
+firmware-update/uefi.img:uefi.img;AB
+firmware-update/uefisecapp.img:uefisecapp.img;AB
+firmware-update/vm-bootsys.img:vm-bootsys.img;AB
+firmware-update/xbl.img:xbl.img;AB
+firmware-update/xbl_ac_config.img:xbl_ac_config.img;AB
+firmware-update/xbl_config.img:xbl_config.img;AB
+firmware-update/xbl_ramdump.img:xbl_ramdump.img;AB

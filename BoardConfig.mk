@@ -41,5 +41,12 @@ VENDOR_SECURITY_PATCH := $(PLATFORM_SECURITY_PATCH)
 
 # Inherit from the proprietary version
 include vendor/xiaomi/myron/BoardConfigVendor.mk
+
+# Firmware anti-rollback guard: the shipped firmware must stay at
+# anti_version 1 so users can still go back to any HyperOS release.
+MYRON_FIRMWARE_ANTI_VERSION := $(strip $(shell cat vendor/xiaomi/myron/radio/anti_version.txt 2>/dev/null))
+ifneq ($(MYRON_FIRMWARE_ANTI_VERSION),1)
+$(error myron: vendor/xiaomi/myron/radio/anti_version.txt must be 1, got "$(MYRON_FIRMWARE_ANTI_VERSION)")
+endif
 # Dolby Atmos
 include vendor/lunaris/dolby/BoardConfigDolby.mk
