@@ -44,9 +44,12 @@ include vendor/xiaomi/myron/BoardConfigVendor.mk
 
 # Firmware anti-rollback guard: the shipped firmware must stay at
 # anti_version 1 so users can still go back to any HyperOS release.
-MYRON_FIRMWARE_ANTI_VERSION := $(strip $(shell cat vendor/xiaomi/myron/radio/anti_version.txt 2>/dev/null))
-ifneq ($(MYRON_FIRMWARE_ANTI_VERSION),1)
-$(error myron: vendor/xiaomi/myron/radio/anti_version.txt must be 1, got "$(MYRON_FIRMWARE_ANTI_VERSION)")
+# The anti-rollback version lives in xbl_config.img. Pin the image here, not in
+# vendor/: re-extracting the blobs wipes any extra file in there. Before
+# changing the hash, check that the new firmware still has anti_version 1.
+MYRON_XBL_CONFIG_SHA1 := b33b6c39e9981f48d351637978037decf78834a5
+ifneq ($(firstword $(shell sha1sum vendor/xiaomi/myron/radio/xbl_config.img 2>/dev/null)),$(MYRON_XBL_CONFIG_SHA1))
+$(error myron: unknown xbl_config.img, check its anti_version and update MYRON_XBL_CONFIG_SHA1)
 endif
 # Dolby Atmos
 include vendor/lunaris/dolby/BoardConfigDolby.mk
