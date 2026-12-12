@@ -1000,9 +1000,9 @@ odm/lib64/libmialgo_sdsr.so
 odm/lib64/libmialgo_snsc.so
 odm/lib64/libmialgo_srdehaze.so
 odm/lib64/libmialgo_utils.so
-odm/lib64/libmialgoengine_custom.so|fe8b1a63e3ddbc972aa67e0211db26e3f8132692|fe8b1a63e3ddbc972aa67e0211db26e3f8132692
+odm/lib64/libmialgoengine_custom.so|5a3374ba3ff03eb45c4d3ce6056de7570d3c0baa|fe8b1a63e3ddbc972aa67e0211db26e3f8132692
 odm/lib64/libmialgoengine.so
-odm/lib64/libmicamera_adapter.so|b10cbc4ee53c2e417e9c0b51b83f0fe2a331ced0|b10cbc4ee53c2e417e9c0b51b83f0fe2a331ced0
+odm/lib64/libmicamera_adapter.so|9053682a80a84a130796482325f992fe46d48379|b10cbc4ee53c2e417e9c0b51b83f0fe2a331ced0
 odm/lib64/libmicamera_aidl_device_adaptor.so;DISABLE_DEPS
 odm/lib64/libmicamera_aidl_device.so;DISABLE_DEPS
 odm/lib64/libmicamera_aidl_provider.so;DISABLE_DEPS
