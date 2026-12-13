@@ -26,6 +26,7 @@ using ::android::hardware::sensors::V1_0::SharedMemInfo;
 using ::android::hardware::sensors::V2_1::Event;
 using ::android::hardware::sensors::V2_1::implementation::IHalProxyCallback;
 using ::android::hardware::sensors::V2_1::implementation::ISensorsSubHal;
+using ::android::hardware::sensors::V2_0::implementation::ScopedWakelock;
 
 class SensorsSubHal : public ISensorsSubHal {
   public:
