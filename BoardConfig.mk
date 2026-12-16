@@ -13,6 +13,12 @@ include device/xiaomi/sm8850-common/BoardConfigCommon.mk
 # Inherit miuicam
 include device/xiaomi/myron-miuicamera/BoardConfig.mk
 
+# Novatek D2 (VisDisplay)
+SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += $(DEVICE_PATH)/novatek/sepolicy/public
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/novatek/sepolicy/private
+BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/novatek/sepolicy/vendor
+DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += $(DEVICE_PATH)/novatek/vintf/compatibility_matrix.novatek.xml
+
 # Display
 TARGET_SCREEN_DENSITY := 480
 

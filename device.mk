@@ -19,6 +19,10 @@ PRODUCT_COPY_FILES += \
 # Call miuicamera
 $(call inherit-product, device/xiaomi/myron-miuicamera/device.mk)
 
+# Novatek D2 (VisDisplay)
+EXTRA_PATH := device/xiaomi/myron
+$(call inherit-product, device/xiaomi/myron/novatek/novatek.mk)
+
 # Goodix loads the legacy performance client at runtime.
 PRODUCT_PACKAGES += libqti-perfd-client
 
