@@ -6,7 +6,6 @@
 
 PRODUCT_PACKAGES += \
     vendor.novatek.hardware.visdisplaysrv-service \
-    vendor.novatek.hardware.visdisplaysrv-V1-ndk \
     vendor.qti.hardware.display.config-V12-ndk.vendor \
     d2_qservice_ctl \
     VisDisplay
@@ -57,7 +56,3 @@ PRODUCT_COPY_FILES += \
     $(EXTRA_PATH)/novatek/firmware/paneldata_0x10000032.bin:$(TARGET_COPY_OUT_ODM)/firmware/paneldata_0x10000032.bin \
     $(EXTRA_PATH)/novatek/firmware/pq_00000000.bin:$(TARGET_COPY_OUT_ODM)/firmware/pq_00000000.bin \
     $(EXTRA_PATH)/novatek/firmware/pq_global_00000000.bin:$(TARGET_COPY_OUT_ODM)/firmware/pq_global_00000000.bin
-
-# DualDPU / SDM support
-PRODUCT_ODM_PROPERTIES += \
-    ro.vendor.display.dualDPU.support=true
