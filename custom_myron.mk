@@ -19,7 +19,8 @@ PRODUCT_NO_CAMERA := true
 $(call inherit-product, device/xiaomi/myron/device.mk)
 
 # SkylineUI (set before inheriting the common config, which reads it)
-SKYLINEUI_MAINTAINER := davidferguss
+SKYLINEUI_BUILD_TYPE := OFFICIAL
+SKYLINEUI_MAINTAINER := DavidGF
 
 # Inherit some common PixelOS stuff.
 $(call inherit-product, vendor/custom/config/common_full_phone.mk)
