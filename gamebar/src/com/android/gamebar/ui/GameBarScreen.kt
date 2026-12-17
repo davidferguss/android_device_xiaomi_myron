@@ -86,7 +86,7 @@ fun GameBarScreen(
         val gameBar = GameBar.getInstance(context)
         gameBar.applyPreferences()
         if (rebuild && GameBar.isShowing()) {
-            gameBar.hide()
+            gameBar.hide(endSession = false)
             gameBar.show()
         }
     }
@@ -164,7 +164,7 @@ fun GameBarScreen(
     var doubleTapEnable by remember { mutableStateOf(prefs.getBoolean("game_bar_doubletap_enable", true)) }
     var doubleTapFunction by remember { mutableStateOf(readGestureAction("game_bar_doubletap_function", "toggle_fps_logging")) }
     var longPressEnable by remember { mutableStateOf(prefs.getBoolean("game_bar_longpress_enable", true)) }
-    var longPressFunction by remember { mutableStateOf(readGestureAction("game_bar_longpress_function", "load_preset")) }
+    var longPressFunction by remember { mutableStateOf(readGestureAction("game_bar_longpress_function", "quick_actions")) }
     var longPressTimeout by remember { mutableStateOf(prefs.getString("game_bar_longpress_timeout", "500") ?: "500") }
 
     // Presets dialogs
@@ -242,6 +242,7 @@ fun GameBarScreen(
         SelectOption("take_screenshot", "Capture Screenshot", "Save current display frame to gallery"),
         SelectOption("screen_record", "Screen Recording", "Start or finish screen recording"),
         SelectOption("load_preset", "Quick Preset Selector", "Pop up floating preset switcher"),
+        SelectOption("quick_actions", "Quick Actions", "D2 display chip and bypass charging toggles"),
     )
     val longPressOptions = listOf(
         SelectOption("500", "0.5 seconds", "Fast gesture activation"),

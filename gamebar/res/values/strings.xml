@@ -198,4 +198,18 @@
     <string name="default_color">Default</string>
     <string name="cancel">Cancel</string>
 
+    <!-- Quick actions (D2, bypass charging) -->
+    <string name="quick_actions_title">Quick actions</string>
+    <string name="quick_actions_close">✕ Close</string>
+    <string name="quick_action_d2">D2 display chip</string>
+    <string name="quick_action_bypass">Bypass charging</string>
+    <string name="quick_action_on">On</string>
+    <string name="quick_action_off">Off</string>
+    <string name="quick_action_bypass_on">On: running from the charger, battery on hold</string>
+    <string name="bypass_on">Bypass charging on</string>
+    <string name="bypass_off">Bypass charging off</string>
+    <string name="bypass_off_game">Bypass charging off: game closed</string>
+    <string name="bypass_off_screen">Bypass charging off: screen off for 5 minutes</string>
+    <string name="bypass_not_plugged">Plug in a wired charger first</string>
+    <string name="bypass_low_battery">Needs at least 20% battery</string>
 </resources>

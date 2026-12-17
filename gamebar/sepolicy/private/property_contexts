@@ -1,0 +1,2 @@
+# GameBar bypass charging
+sys.gamebar.charge_bypass u:object_r:gamebar_charge_bypass_prop:s0 exact bool

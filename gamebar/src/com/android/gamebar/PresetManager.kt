@@ -176,7 +176,7 @@ class PresetManager private constructor(private val context: Context) {
                 val gameBar = GameBar.getInstance(context)
                 gameBar.applyPreferences()
                 if (GameBar.isShowing()) {
-                    gameBar.hide()
+                    gameBar.hide(endSession = false)
                     gameBar.show()
                 }
             }
