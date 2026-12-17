@@ -87,6 +87,7 @@
         <item>Take Screenshot</item>
         <item>Start/Stop Screen Record</item>
         <item>Load Preset (Quick)</item>
+        <item>Quick Actions (D2, Bypass)</item>
     </string-array>
     <string-array name="gesture_function_values">
         <item>no_action</item>
@@ -96,6 +97,7 @@
         <item>take_screenshot</item>
         <item>screen_record</item>
         <item>load_preset</item>
+        <item>quick_actions</item>
     </string-array>
 
     <!-- Long press timeouts -->

@@ -1,0 +1,3 @@
+# init.gamebar.bypass.rc writes smart_chg for bypass charging.
+allow init vendor_sysfs_qcom_battery:dir search;
+allow init vendor_sysfs_qcom_battery:file w_file_perms;

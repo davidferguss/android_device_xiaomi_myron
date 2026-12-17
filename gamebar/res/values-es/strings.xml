@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 davidferguss
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Acciones rápidas (D2, carga bypass) -->
+    <string name="quick_actions_title">Acciones rápidas</string>
+    <string name="quick_actions_close">✕ Cerrar</string>
+    <string name="quick_action_d2">Chip de pantalla D2</string>
+    <string name="quick_action_bypass">Carga bypass</string>
+    <string name="quick_action_on">Activado</string>
+    <string name="quick_action_off">Desactivado</string>
+    <string name="quick_action_bypass_on">Activado: funciona con el cargador, la batería no se usa</string>
+    <string name="bypass_on">Carga bypass activada</string>
+    <string name="bypass_off">Carga bypass desactivada</string>
+    <string name="bypass_off_game">Carga bypass desactivada: juego cerrado</string>
+    <string name="bypass_off_screen">Carga bypass desactivada: pantalla apagada 5 minutos</string>
+    <string name="bypass_not_plugged">Conecta primero un cargador con cable</string>
+    <string name="bypass_low_battery">Necesita al menos un 20 % de batería</string>
+</resources>

@@ -145,7 +145,7 @@ class GameBar private constructor(context: Context) {
     private var singleTapFunction = "toggle_format"
     private var doubleTapEnabled = true
     private var doubleTapFunction = "toggle_fps_logging"
-    private var longPressFunction = "load_preset"
+    private var longPressFunction = "quick_actions"
     private var bgDrawable: GradientDrawable? = null
     
     private var isRecorderBound = false
@@ -233,6 +233,9 @@ class GameBar private constructor(context: Context) {
             "load_preset" -> {
                 showPresetQuickLoader()
             }
+            "quick_actions" -> {
+                QuickActionsOverlay.getInstance(context).show()
+            }
         }
     }
 
@@ -288,7 +291,7 @@ class GameBar private constructor(context: Context) {
         longPressFunction = sanitizeGestureFunction(
             prefs = prefs,
             key = "game_bar_longpress_function",
-            defaultValue = "load_preset"
+            defaultValue = "quick_actions"
         )
 
         updateSplitMode(prefs.getString("game_bar_split_mode", "side_by_side") ?: "side_by_side")
@@ -346,7 +349,7 @@ class GameBar private constructor(context: Context) {
     fun show() {
         // Force cleanup any existing overlay before showing new one
         if (isShowing) {
-            hide()
+            hide(endSession = false)
         }
         
         // Double check to make sure no overlay view exists
@@ -535,7 +538,12 @@ class GameBar private constructor(context: Context) {
         }
     }
 
-    fun hide() {
+    /**
+     * @param endSession false when the overlay is only being redrawn (show(),
+     * preset reload); true when it really goes away, which also ends the
+     * in-game quick actions such as bypass charging.
+     */
+    fun hide(endSession: Boolean = true) {
         // Set showing to false first to prevent any further operations
         isShowing = false
         
@@ -565,6 +573,12 @@ class GameBar private constructor(context: Context) {
         layoutChanged = true // Mark layout as changed
         
         unbindScreenRecorder()
+
+        if (endSession) {
+            // Leaving the game: close the quick actions and let the battery charge again.
+            QuickActionsOverlay.getInstance(context).hide()
+            ChargeBypassController.disable(context, R.string.bypass_off_game)
+        }
     }
     
     fun cleanup() {

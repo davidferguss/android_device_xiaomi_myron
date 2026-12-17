@@ -13,3 +13,7 @@ PRODUCT_PACKAGES += \
 
 # Gamebar sepolicy
 include device/xiaomi/myron/gamebar/sepolicy/SEPolicy.mk
+
+# Bypass charging trigger (sys.gamebar.charge_bypass)
+PRODUCT_PACKAGES += \
+    init.gamebar.bypass.rc

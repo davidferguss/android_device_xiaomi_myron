@@ -1,0 +1,11 @@
+# Bypass charging for the GameBar quick actions.
+# smart_chg endurance request (bit 4) with a 1% limit (bits 16-23):
+# bit 0 set stops charging at any level while the phone keeps running
+# from the charger, bit 0 clear resumes charging. Same values as the
+# Lineage Health charging control in sm8850-common.
+
+on property:sys.gamebar.charge_bypass=1
+    write /sys/class/xm_power/charger/smart_charge/smart_chg 65553
+
+on property:sys.gamebar.charge_bypass=0
+    write /sys/class/xm_power/charger/smart_charge/smart_chg 65552
