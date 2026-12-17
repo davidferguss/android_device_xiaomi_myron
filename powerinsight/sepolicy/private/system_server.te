@@ -1,3 +1,2 @@
 # PowerInsight
 add_service(system_server, power_insight_service);
-allow system_server sysfs_batteryinfo:file r_file_perms;
