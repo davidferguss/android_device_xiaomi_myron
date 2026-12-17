@@ -7,9 +7,12 @@ package com.xiaomi.visdisplay
 
 import android.content.Context
 import android.content.SharedPreferences
+import android.provider.Settings
+import android.util.Log
 
 /** Device-protected settings and runtime state for Novatek D2 VisDisplay. */
 class VisDisplayStore(context: Context) {
+    private val resolver = context.contentResolver
     private val preferences = context.createDeviceProtectedStorageContext()
         .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
@@ -85,6 +88,18 @@ class VisDisplayStore(context: Context) {
         if (manualOverrideActive != manualOverride) editor.putBoolean(KEY_MANUAL_OVERRIDE, manualOverride)
         if (lastError != error) editor.putString(KEY_LAST_ERROR, error)
         editor.apply()
+        publishActivePreset(preset)
+    }
+
+    /** Lets other system apps (GameBar quick actions) show whether D2 is on. */
+    private fun publishActivePreset(preset: VisDisplayPreset) {
+        try {
+            if (Settings.Secure.getString(resolver, SECURE_ACTIVE_PRESET) != preset.key) {
+                Settings.Secure.putString(resolver, SECURE_ACTIVE_PRESET, preset.key)
+            }
+        } catch (e: Exception) {
+            Log.w("VisDisplayStore", "Failed to publish active preset", e)
+        }
     }
 
     // Persistent refresh rate backup across crashes/reboots.
@@ -196,6 +211,7 @@ class VisDisplayStore(context: Context) {
         preferences.unregisterOnSharedPreferenceChangeListener(listener)
 
     companion object {
+        const val SECURE_ACTIVE_PRESET = "visdisplay_active_preset"
         private const val PREFS_NAME = "visdisplay_prefs"
         private const val DEFAULT_GEX_MODE = 1
         private const val DEFAULT_LUT_MODE = 2
