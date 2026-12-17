@@ -12,4 +12,4 @@ PRODUCT_PACKAGES += \
     init.gamebar.rc
 
 # Gamebar sepolicy
-include packages/apps/GameBar/sepolicy/SEPolicy.mk
+include device/xiaomi/myron/gamebar/sepolicy/SEPolicy.mk

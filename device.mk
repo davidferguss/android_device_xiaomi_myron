@@ -23,6 +23,9 @@ $(call inherit-product, device/xiaomi/myron-miuicamera/device.mk)
 EXTRA_PATH := device/xiaomi/myron
 $(call inherit-product, device/xiaomi/myron/novatek/novatek.mk)
 
+# GameBar (with D2 and bypass charging quick actions)
+$(call inherit-product, device/xiaomi/myron/gamebar/gamebar.mk)
+
 # Goodix loads the legacy performance client at runtime.
 PRODUCT_PACKAGES += libqti-perfd-client
 

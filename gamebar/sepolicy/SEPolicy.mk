@@ -1,8 +1,8 @@
 # GameBar sepolicy
 
 BOARD_VENDOR_SEPOLICY_DIRS += \
-     packages/apps/GameBar/sepolicy/vendor
+     device/xiaomi/myron/gamebar/sepolicy/vendor
 PRODUCT_PRIVATE_SEPOLICY_DIRS += \
-     packages/apps/GameBar/sepolicy/private
+     device/xiaomi/myron/gamebar/sepolicy/private
 PRODUCT_PUBLIC_SEPOLICY_DIRS += \
-     packages/apps/GameBar/sepolicy/public
+     device/xiaomi/myron/gamebar/sepolicy/public
