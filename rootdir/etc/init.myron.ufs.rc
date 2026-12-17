@@ -1,0 +1,5 @@
+# Disable UFS PM QoS once boot has completed.
+# Taken from "sm8850-common: rootdir: Clean up init scripts" by NullCode1337
+# (852f0a5717d4); being tested as a fix for the hang on suspend (black screen).
+on property:sys.boot_completed=1
+    write /sys/bus/platform/devices/1d84000.ufshc/pm_qos_enable 0

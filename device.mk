@@ -14,6 +14,7 @@ PRODUCT_PACKAGES += \
     libhardware.recovery
 
 PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/rootdir/etc/init.myron.ufs.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.myron.ufs.rc \
     $(LOCAL_PATH)/rootdir/etc/init.recovery.myron.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.myron.rc
 
 # Call miuicamera
