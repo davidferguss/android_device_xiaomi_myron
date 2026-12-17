@@ -17,6 +17,7 @@ include device/xiaomi/myron-miuicamera/BoardConfig.mk
 SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += $(DEVICE_PATH)/novatek/sepolicy/public
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/novatek/sepolicy/private
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/novatek/sepolicy/vendor
+include $(DEVICE_PATH)/powerinsight/sepolicy/SEPolicy.mk
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += $(DEVICE_PATH)/novatek/vintf/compatibility_matrix.novatek.xml
 
 # Display
