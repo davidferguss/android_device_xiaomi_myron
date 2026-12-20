@@ -59,7 +59,8 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     sensors.qsh_wrapper \
     sensors.xiaomi.v2 \
-    sensor-notifier
+    sensor-notifier \
+    SensorsTorchMonitor
 
 # USB
 PRODUCT_PACKAGES += usb_compositions.conf
