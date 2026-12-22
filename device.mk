@@ -76,6 +76,7 @@ PRODUCT_SOONG_NAMESPACES += \
 # Overlays
 PRODUCT_PACKAGES += \
     FrameworksResMyron \
+    LunarisDolbyResMyron \
     NfcOverlayMyron \
     SettingsOverlayMyron \
     SettingsProviderOverlayMyron \

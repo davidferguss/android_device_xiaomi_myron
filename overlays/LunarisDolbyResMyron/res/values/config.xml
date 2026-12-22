@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- The myron Dolby tuning never enables the headphone virtualizer, and
+         forcing it on makes Bluetooth headphones crackle. -->
+    <bool name="dolby_headphone_virtualizer_supported">false</bool>
+</resources>
