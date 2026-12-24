@@ -19,7 +19,7 @@ ro.product.property_source_order=odm,vendor,product,system_ext,system
 # SKU
 import /odm/etc/odm_${ro.boot.hwc}.prop
 
-# Display (stock global OS4.0.2.0, keys read by vendor/odm blobs)
+# Display (stock global OS4.0.4.0, same as OS4.0.2.0; keys read by vendor/odm blobs)
 ro.vendor.display.dolbyvision.support=true
 ro.vendor.display.adaptive_hdr.enable=true
 ro.vendor.display.adaptive_hdr2.enable=1

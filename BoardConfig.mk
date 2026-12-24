@@ -59,7 +59,7 @@ include vendor/xiaomi/myron/BoardConfigVendor.mk
 # The anti-rollback version lives in xbl_config.img. Pin the image here, not in
 # vendor/: re-extracting the blobs wipes any extra file in there. Before
 # changing the hash, check that the new firmware still has anti_version 1.
-MYRON_XBL_CONFIG_SHA1 := b33b6c39e9981f48d351637978037decf78834a5
+MYRON_XBL_CONFIG_SHA1 := f8fa1e3947e907177638669349ee186f427bbe7a
 ifneq ($(firstword $(shell sha1sum vendor/xiaomi/myron/radio/xbl_config.img 2>/dev/null)),$(MYRON_XBL_CONFIG_SHA1))
 $(error myron: unknown xbl_config.img, check its anti_version and update MYRON_XBL_CONFIG_SHA1)
 endif

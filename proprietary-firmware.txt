@@ -1,5 +1,5 @@
-## Full firmware from POCO F8 Ultra global OS4.0.2.0.XPMMIXM
-## (fw_myron_myron_global-ota_full-OS4.0.2.0.XPMMIXM, anti_version 1).
+## Full firmware from POCO F8 Ultra global OS4.0.4.0.XPMMIXM
+## (myron_global-ota_full-OS4.0.4.0.XPMMIXM-user-17.0, anti_version 1).
 ## Firmware and vendor blobs must come from the same build.
 ## countrycode is intentionally left out so each device keeps its region.
 ## Never import firmware with anti_version above 1 (see BoardConfig.mk).

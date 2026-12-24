@@ -4,9 +4,9 @@ Ramas `lineage-24.0` (base) y `pixel17` (PixelOS, encima de la base), basadas en
 (rama `inf`, Infinity-X), con referencia a Evolution-X (`cnb`).
 Estado: **sin compilar ni probar todavía**.
 
-## Fuente única: global OS4.0.2.0.XPMMIXM
+## Fuente única: global OS4.0.4.0.XPMMIXM
 
-Blobs, firmware de radio/DSP/Bluetooth y kernel van alineados con la ROM **global OS4.0.2.0.XPMMIXM**
+Blobs y firmware van alineados con la ROM **global OS4.0.4.0.XPMMIXM** (antes OS4.0.2.0.XPMMIXM)
 (Android 17, kernel 6.12.69). Los vendors se regeneran con `extract-files.py` sobre un dump de esa ROM
 (rama `global-os4.0.2` de los repos de vendor).
 
@@ -19,8 +19,8 @@ Excepciones, fijadas con hash en `proprietary-files.txt` (no cambian al regenera
 
 Se quitaron los módulos de cámara `aac_ovx9500_wide_ii` y `aac_s5kjn5_tele_ii`: solo existen en la ROM china.
 
-**Antes de instalar:** actualizar el teléfono a la global **OS4.0.2.0** oficial, para que el bootloader y el
-firmware de seguridad (que esta ROM no flashea) coincidan con el resto.
+**Firmware:** la ROM instala el firmware completo de la global **OS4.0.4.0** (todo menos `countrycode`, para que
+cada teléfono conserve su región). Sigue con anti_version 1, así que se puede volver a OS4.0.2.0 o anteriores.
 
 ## Repos
 

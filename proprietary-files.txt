@@ -1,5 +1,6 @@
-## Files are extracted from POCO F8 Ultra global (OS4.0.2.0.XPMMIXM),
-## except entries pinned to other versions as noted below.
+## Files match POCO F8 Ultra global (OS4.0.4.0.XPMMIXM): the blobs that
+## changed since OS4.0.2.0.XPMMIXM were updated, except entries pinned to
+## other versions as noted below.
 
 # ACDBs
 odm/etc/acdbdata/Mi/Ext_AiOff_fixed.eai
