@@ -43,8 +43,8 @@ TARGET_SUPPORTS_QUICK_TAP := true
 TARGET_DISABLE_EPPE := true
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    BuildDesc="myron_global-user 17 CP2A.260605.016 OS4.0.2.0.XPMMIXM release-keys" \
-    BuildFingerprint=POCO/myron_global/myron:17/CP2A.260605.016/OS4.0.2.0.XPMMIXM:user/release-keys \
+    BuildDesc="myron_global-user 17 CP2A.260605.016 OS4.0.4.0.XPMMIXM release-keys" \
+    BuildFingerprint=POCO/myron_global/myron:17/CP2A.260605.016/OS4.0.4.0.XPMMIXM:user/release-keys \
     DeviceName=myron \
     DeviceProduct=myron \
     SystemDevice=missi \
