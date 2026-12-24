@@ -127,8 +127,18 @@ def blob_fixup_chi_torch_shdr_guard(
         f.write(data)
 
 
+# Binary patches. These blobs are pinned in proprietary-files.txt with the
+# stock and the patched SHA-1, so extracting from another global or Chinese
+# build keeps the tested binaries instead of replacing them:
+#   odm/lib64/libvega_common.so            global OS4.0.4.0.XPMMIXM
+#   odm/lib64/libvega_common_ecd.so        global OS4.0.4.0.XPMMIXM
+#   odm/lib64/libmialgoengine_custom.so    myron OS4.0.6.0.XPMCNXM
+#   odm/lib64/libmicamera_adapter.so       global OS4.0.4.0.XPMMIXM
+#   odm/lib64/hw/com.qti.chi.override.so   global OS4.0.4.0.XPMMIXM
+# When one of them changes, update both hashes in proprietary-files.txt.
 blob_fixups: blob_fixups_user_type = {
     # Keep optional object-tracker tuning out of the shell-owned directory.
+    # Pinned: global OS4.0.4.0.XPMMIXM.
     (
         'odm/lib64/libvega_common.so',
         'odm/lib64/libvega_common_ecd.so',
@@ -241,7 +251,9 @@ blob_fixups: blob_fixups_user_type = {
             'libtinyxml2.so',
             'libtinyxml2-v36.so'
         ),
-    # Leica camera (lolipuru/device_xiaomi_myron-miuicamera-leica)
+    # Leica camera (lolipuru/device_xiaomi_myron-miuicamera-leica).
+    # Pinned: libmialgoengine_custom.so from myron OS4.0.6.0.XPMCNXM,
+    # libmicamera_adapter.so from global OS4.0.4.0.XPMMIXM.
     'odm/lib64/libmialgoengine_custom.so': blob_fixup()
         .sig_replace('20 01 48 7A 21 02 02 54 00 E4 00 6F', '20 01 48 7A 1F 20 03 D5 00 E4 00 6F'),
     'odm/lib64/libmicamera_adapter.so': blob_fixup()
@@ -265,6 +277,7 @@ blob_fixups: blob_fixups_user_type = {
             ),
             b'\x5f\x24\x03\xd5\x00\x00\x80\x52\xc0\x03\x5f\xd6\\1',
         ),
+    # Pinned: global OS4.0.4.0.XPMMIXM.
     'odm/lib64/hw/com.qti.chi.override.so': blob_fixup()
         .call(blob_fixup_chi_torch_shdr_guard, need_tmp_dir=False),
 }  # fmt: skip

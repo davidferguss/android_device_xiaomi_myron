@@ -1,6 +1,8 @@
-## Files match POCO F8 Ultra global (OS4.0.4.0.XPMMIXM): the blobs that
-## changed since OS4.0.2.0.XPMMIXM were updated, except entries pinned to
-## other versions as noted below.
+## All unpinned blobs are extracted from POCO F8 Ultra global OS4.0.4.0.XPMMIXM
+## (myron_global-ota_full-OS4.0.4.0.XPMMIXM-user-17.0).
+## Pinned blobs (|stock sha1|patched sha1) have binary patches in
+## extract-files.py: re-extracting keeps them instead of taking them from
+## another global or Chinese build. Their source is noted next to them.
 
 # ACDBs
 odm/etc/acdbdata/Mi/Ext_AiOff_fixed.eai
@@ -850,7 +852,8 @@ odm/lib64/hw/camera.qcom.core.so;SYMLINK=vendor/lib64/hw/camera.qcom.core.so
 odm/lib64/hw/camera.qcom.sm8850.so
 odm/lib64/hw/camera.qcom.so;SYMLINK=vendor/lib64/hw/camera.qcom.so
 odm/lib64/hw/com.qti.chi.offline.so
-odm/lib64/hw/com.qti.chi.override.so;SYMLINK=vendor/lib64/hw/com.qti.chi.override.so
+# Pinned - from global OS4.0.4.0.XPMMIXM, IsSHDRPreviewCaptureUsecase guard
+odm/lib64/hw/com.qti.chi.override.so;SYMLINK=vendor/lib64/hw/com.qti.chi.override.so|10e1c594bd7552393d5201d4b89340d10e081f9d|aa7af4e6aae7b438ed40719b746eac8849e4437b
 odm/lib64/immunesystem.db.sqlite3.so
 odm/lib64/libabnormal_img_dectect.so
 odm/lib64/libAF.so
@@ -1001,9 +1004,11 @@ odm/lib64/libmialgo_sdsr.so
 odm/lib64/libmialgo_snsc.so
 odm/lib64/libmialgo_srdehaze.so
 odm/lib64/libmialgo_utils.so
+# Pinned - from myron OS4.0.6.0.XPMCNXM, Leica camera patch
 odm/lib64/libmialgoengine_custom.so|5a3374ba3ff03eb45c4d3ce6056de7570d3c0baa|fe8b1a63e3ddbc972aa67e0211db26e3f8132692
 odm/lib64/libmialgoengine.so
-odm/lib64/libmicamera_adapter.so|9053682a80a84a130796482325f992fe46d48379|b10cbc4ee53c2e417e9c0b51b83f0fe2a331ced0
+# Pinned - from global OS4.0.4.0.XPMMIXM (same in OS4.0.6.0.XPMCNXM), Leica style patches
+odm/lib64/libmicamera_adapter.so|9053682a80a84a130796482325f992fe46d48379|eaceef490473eb79259c2d68ea9b8875bf7b4743
 odm/lib64/libmicamera_aidl_device_adaptor.so;DISABLE_DEPS
 odm/lib64/libmicamera_aidl_device.so;DISABLE_DEPS
 odm/lib64/libmicamera_aidl_provider.so;DISABLE_DEPS
@@ -1079,8 +1084,9 @@ odm/lib64/libSnpeHtpV81CalculatorStub.so;FIX_SONAME
 odm/lib64/libSnpeHtpV81Stub.so
 odm/lib64/libsupermoon.so
 odm/lib64/libubifocus.so
-odm/lib64/libvega_common_ecd.so;FIX_SONAME
-odm/lib64/libvega_common.so
+# Pinned - from global OS4.0.4.0.XPMMIXM, objecttrack_params path patch
+odm/lib64/libvega_common_ecd.so;FIX_SONAME|4620022fc9c6c15ade8a77e915296579eacee21a|e9e8f7b9542c530fbb186ca9bec769ada796f844
+odm/lib64/libvega_common.so|4620022fc9c6c15ade8a77e915296579eacee21a|97aa68b2e0c50ae399501bf063637fc546c9109c
 odm/lib64/libwa_opticalzoom_fusion.so
 odm/lib64/libwa_widelens_undistort.so
 odm/lib64/libxmi_slow_motion_mein.so
@@ -1472,8 +1478,6 @@ odm/vendor/persist/display/dolby_vision.cfg
 odm/bin/hw/dvs-aidl-service
 odm/etc/init/dvs-aidl-service.rc
 odm/etc/vintf/manifest/dvs-aidl-service.xml
-
-# Euicc - from blazer-user-17-CP2A.260805.005-15828068-release-keys
 
 # Fingerprint
 odm/lib64/hw/fingerprint.goodix_us2.so:odm/lib64/hw/fingerprint.goodix_us2.default.so;FIX_SONAME
