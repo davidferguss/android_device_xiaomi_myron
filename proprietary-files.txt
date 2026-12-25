@@ -1353,16 +1353,18 @@ odm/lib64/camera/com.qti.sensor.myron_aac_ovx9500_wide_ii.so
 odm/lib64/camera/com.qti.sensor.myron_aac_s5kjn5_tele_ii.so
 odm/lib64/camera/com.qti.sensor.myron_ofilm_ov32d40_front_i.so
 odm/lib64/camera/com.qti.sensor.myron_semco_s5kjn5_tele_i.so
-odm/lib64/camera/com.qti.sensor.myron_sunny_ovx9500_wide_i.so
 odm/lib64/camera/com.qti.sensormodule.myron_aac_ov50m_ultra_i.bin
 odm/lib64/camera/com.qti.sensormodule.myron_ofilm_ov32d40_front_i.bin
 odm/lib64/camera/com.qti.sensormodule.myron_semco_s5kjn5_tele_i.bin
-odm/lib64/camera/com.qti.sensormodule.myron_sunny_ovx9500_wide_i.bin
 odm/lib64/camera/com.qti.tuned.default.canoe.bin
 odm/lib64/camera/com.qti.tuned.myron_aac_ov50m_ultra_i.bin
 odm/lib64/camera/com.qti.tuned.myron_ofilm_ov32d40_front_i.bin
 odm/lib64/camera/com.qti.tuned.myron_semco_s5kjn5_tele_i.bin
 odm/lib64/camera/com.qti.tuned.myron_sunny_ovx9500_wide_i.bin
+
+# Pinned - from global OS4.0.4.0.XPMMIXM, 4K120 patches for the main sensor
+odm/lib64/camera/com.qti.sensor.myron_sunny_ovx9500_wide_i.so|7ee0641ebe191e5f98d9d2761d31f98e59623e89|2022c8e83521cf9b1b5656a21ef45c9dbdea8a6a
+odm/lib64/camera/com.qti.sensormodule.myron_sunny_ovx9500_wide_i.bin|c1e5ef5982f109389b3db57929f39532274d5beb|5b2bd2592f1e482f58c573e641e48612200c4330
 
 # Camera (vendor)
 vendor/etc/camera/cameraopt_perf.json
