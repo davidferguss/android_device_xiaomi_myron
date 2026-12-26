@@ -38,3 +38,6 @@ allow gamebar_app system_server:binder { call transfer };
 
 # Bypass charging: the app flips the property, init writes the charger node.
 set_prop(gamebar_app, gamebar_charge_bypass_prop)
+
+# The Quick Settings tile of XiaomiParts turns off the bypass of GameBar too.
+set_prop(parts_app, gamebar_charge_bypass_prop)

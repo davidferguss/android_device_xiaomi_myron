@@ -9,3 +9,5 @@ on property:sys.gamebar.charge_bypass=1
 
 on property:sys.gamebar.charge_bypass=0
     write /sys/class/xm_power/charger/smart_charge/smart_chg 65552
+    # Also drop the request of the Quick Settings tile, which uses another node.
+    write /sys/class/xm_power/charger/charge_interface/charge_enable "bypass all 1"

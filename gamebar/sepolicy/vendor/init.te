@@ -1,3 +1,8 @@
 # init.gamebar.bypass.rc writes smart_chg for bypass charging.
 allow init vendor_sysfs_qcom_battery:dir search;
 allow init vendor_sysfs_qcom_battery:file w_file_perms;
+
+# It also clears the bypass vote of the Quick Settings tile in charge_enable.
+allow init vendor_sysfs_xm_power:dir search;
+allow init vendor_sysfs_xm_power:lnk_file read;
+allow init vendor_sysfs_xm_power:file w_file_perms;
