@@ -2,21 +2,21 @@
   {
     "repository": "davidferguss/android_device_xiaomi_sm8850-common",
     "target_path": "device/xiaomi/sm8850-common",
-    "branch": "pixel17"
+    "branch": "skylineui-A17"
   },
   {
     "repository": "davidferguss/android_device_xiaomi_myron-miuicamera",
     "target_path": "device/xiaomi/myron-miuicamera",
-    "branch": "pixel17"
+    "branch": "skylineui-A17"
   },
   {
-    "repository": "xt0032rus/proprietary_vendor_xiaomi_myron",
+    "repository": "davidferguss/proprietary_vendor_xiaomi_myron",
     "target_path": "vendor/xiaomi/myron",
-    "branch": "inf"
+    "branch": "skylineui-A17"
   },
   {
-    "repository": "xt0032rus/proprietary_vendor_xiaomi_myron-miuicamera",
+    "repository": "davidferguss/proprietary_vendor_xiaomi_myron-miuicamera",
     "target_path": "vendor/xiaomi/myron-miuicamera",
-    "branch": "inf"
+    "branch": "skylineui-A17"
   }
 ]
