@@ -13,6 +13,8 @@ import java.io.IOException
 import java.util.Locale
 
 object GameBarCpuInfo {
+    /** Half of the cores: the ones that a game keeps busy. */
+    private const val HOTTEST_CORES = 4
 
     private var prevIdle = -1L
     private var prevTotal = -1L
@@ -83,7 +85,38 @@ object GameBarCpuInfo {
         return result
     }
 
+    /** Readable temperature sensors of each core, which are inside the processor. */
+    private val coreSensors: List<List<File>> by lazy {
+        val name = Regex("cpu-(\\d+-\\d+)-\\d+")
+        File("/sys/class/thermal").listFiles { zone -> zone.name.startsWith("thermal_zone") }
+            .orEmpty()
+            .mapNotNull { zone ->
+                val core = readLine("$zone/type")?.trim()?.let(name::matchEntire)
+                core?.let { it.groupValues[1] to File(zone, "temp") }
+            }
+            .groupBy({ it.first }, { it.second })
+            .values.toList()
+    }
+
+    /**
+     * Average of the hottest cores, or null without sensors in the cores. The thermistor of the
+     * board (cpu_therm) can stay 40 degrees below them under load.
+     */
+    private fun getHottestCoresTemp(): Float? {
+        val hottest = coreSensors
+            .mapNotNull { sensors ->
+                sensors.mapNotNull { readLine(it.path)?.trim()?.toFloatOrNull()?.div(1000f) }
+                    .filter { it in 1f..150f }
+                    .maxOrNull()
+            }
+            .sortedDescending()
+            .take(HOTTEST_CORES)
+        return if (hottest.isEmpty()) null else hottest.average().toFloat()
+    }
+
     fun getCpuTemp(): String {
+        getHottestCoresTemp()?.let { return String.format(Locale.getDefault(), "%.1f", it) }
+
         val (path, divider) = GameBarConfig.getCpuTempConfig()
         if (!path.isNullOrEmpty()) {
             val line = readLine(path)
