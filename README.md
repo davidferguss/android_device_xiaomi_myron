@@ -18,11 +18,12 @@ POCO F8 Ultra, EEA (Europe) | 25102PCBEG | Expected to work, not tested
 POCO F8 Ultra, Russia | 25102PCBEG | Expected to work, not tested
 POCO F8 Ultra, Turkey | 25102PCBEG | Expected to work, not tested
 POCO F8 Ultra, Taiwan | 25102PCBEG | Expected to work, not tested
+POCO F8 Ultra, Indonesia | 25102PCBEG | Expected to work, not tested
 Redmi K90 Pro Max (China) | 25102RKBEC | **Not supported**
 Redmi K90 Pro Max, ALSC edition (China) | 25102RK69C | **Not supported**
 
 The regional POCO models share one model number, and the global firmware used here already carries
-the properties for all of them. The ROM never flashes `countrycode`, so each phone keeps its region.
+the properties for all of them except Indonesia, which we could not confirm. The ROM never flashes `countrycode`, so each phone keeps its region.
 
 > [!WARNING]
 > Do not install this on a Redmi K90 Pro Max. It has a different battery, camera modules and
