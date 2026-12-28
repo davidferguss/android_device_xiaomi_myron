@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Local manifest to build SkylineUI 17 for the POCO F8 Ultra Global (myron).
+  Copy it to .repo/local_manifests/myron.xml and run "repo sync".
+-->
+<manifest>
+  <!-- Device trees -->
+  <project path="device/xiaomi/myron" name="davidferguss/android_device_xiaomi_myron" remote="github" revision="refs/heads/skylineui-A17" />
+  <project path="device/xiaomi/myron-miuicamera" name="davidferguss/android_device_xiaomi_myron-miuicamera" remote="github" revision="refs/heads/skylineui-A17" />
+  <project path="device/xiaomi/sm8850-common" name="davidferguss/android_device_xiaomi_sm8850-common" remote="github" revision="refs/heads/skylineui-A17" />
+
+  <!-- Vendor trees (they use Git LFS) -->
+  <project path="vendor/xiaomi/myron" name="davidferguss/proprietary_vendor_xiaomi_myron" remote="github" revision="refs/heads/skylineui-A17" clone-depth="1" />
+  <project path="vendor/xiaomi/myron-miuicamera" name="davidferguss/proprietary_vendor_xiaomi_myron-miuicamera" remote="github" revision="refs/heads/skylineui-A17" clone-depth="1" />
+  <project path="vendor/xiaomi/sm8850-common" name="davidferguss/proprietary_vendor_xiaomi_sm8850-common" remote="github" revision="refs/heads/skylineui-A17" clone-depth="1" />
+
+  <!-- Hardware and Dolby, which replaces the PixelOS Dolby app -->
+  <project path="hardware/xiaomi" name="davidferguss/android_hardware_xiaomi" remote="github" revision="refs/heads/skylineui-A17" />
+  <project path="vendor/lunaris/dolby" name="davidferguss/vendor_lunaris_dolby" remote="github" revision="refs/heads/skylineui-A17" clone-depth="1" />
+  <remove-project name="PixelOS-AOSP/android_packages_apps_DolbyAtmos" />
+
+  <!-- Sepolicy: LineageOS plus one exception for vendor_vppservice -->
+  <remove-project name="LineageOS/android_device_qcom_sepolicy_vndr" path="device/qcom/sepolicy_vndr/sm8850" />
+  <project path="device/qcom/sepolicy_vndr/sm8850" name="davidferguss/android_device_qcom_sepolicy_vndr" remote="github" revision="refs/heads/skylineui-A17" groups="qcom,kaanapali-vendor" />
+
+  <!-- Kernel: Xiaomi and Qualcomm parts -->
+  <project path="kernel/platform/kernel-6.12/vendor/xiaomi/sm8850" name="davidferguss/android_kernel_xiaomi_sm8850" remote="github" revision="refs/heads/skylineui-A17" clone-depth="1" />
+  <project path="kernel/platform/kernel-6.12/vendor/xiaomi/sm8850-devicetrees" name="davidferguss/android_kernel_xiaomi_sm8850-devicetrees" remote="github" revision="refs/heads/skylineui-A17" clone-depth="1" />
+  <project path="kernel/platform/kernel-6.12/vendor/xiaomi/sm8850-modules" name="davidferguss/android_kernel_xiaomi_sm8850-modules" remote="github" revision="refs/heads/skylineui-A17" clone-depth="1" />
+
+  <!-- Kernel: GKI 6.12.92 and Kleaf. The revisions are the ones our builds use. -->
+  <include name="manifests/snippets/kernel-6.12.xml" />
+  <extend-project path="kernel/platform/kernel-6.12/common" name="kernel/common" revision="500fcddf492f4af903b3fc69aeded4c79470e2ca" upstream="android16-6.12-2026-09" dest-branch="android16-6.12-2026-09" />
+  <extend-project path="kernel/platform/kernel-6.12/common-modules/virtual-device" name="kernel/common-modules/virtual-device" revision="76966d4630d162be839165f37e349961a5724bac" />
+  <extend-project path="kernel/platform/kernel-6.12/common-modules/wonder" name="kernel/common-modules/wonder" revision="15951b206b7cbe4ffa08c7896d4951a56853e4ba" />
+</manifest>

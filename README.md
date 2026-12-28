@@ -37,6 +37,49 @@ noted in `proprietary-files.txt` (see also [README-PORT.md](README-PORT.md)).
 
 [Changelog (English)](CHANGELOG.md) · [Чейнджлог (Русский)](CHANGELOG.ru.md)
 
+## Build SkylineUI
+
+You need [Git and Repo](https://source.android.com/setup/build/downloading) and [Git LFS](https://git-lfs.com).
+The vendor trees use LFS, so without it the blobs are not downloaded.
+Set your Git name and email first, because a kernel patch is applied with `git am`.
+
+```bash
+# SkylineUI source
+repo init -u https://github.com/SkylineUI-ROM/android_manifest.git -b skylineui-A17 --git-lfs
+
+# Everything this phone needs, including this tree
+mkdir -p .repo/local_manifests
+curl -fLo .repo/local_manifests/myron.xml https://raw.githubusercontent.com/davidferguss/android_device_xiaomi_myron/skylineui-A17/manifest/myron.xml
+
+# Download
+repo sync -c --no-tags --no-clone-bundle
+
+# Build
+source build/envsetup.sh
+breakfast myron
+m pixelos
+```
+
+Do not clone this tree by hand. If `device/xiaomi/myron` already exists, delete it before `repo sync`.
+
+[manifest/myron.xml](manifest/myron.xml) downloads the trees listed in `custom.dependencies` and also
+makes these changes to the SkylineUI manifest:
+
+- **Kernel:** adds the 6.12 sources, which are not downloaded by default, at the revisions we use (GKI 6.12.92).
+- **Sepolicy:** replaces `device/qcom/sepolicy_vndr/sm8850` with our fork, which has one extra exception. The build fails without it.
+- **Dolby:** removes the PixelOS Dolby app, because this phone uses `vendor/lunaris/dolby`.
+
+`vendorsetup.sh` also applies one kernel fix from [patches](patches), which saves the `TPIDR2_EL0`
+register across suspend.
+
+> [!IMPORTANT]
+> If you share your build, set `SKYLINEUI_BUILD_TYPE` to `UNOFFICIAL` and `SKYLINEUI_MAINTAINER` to
+> your name in `custom_myron.mk`.
+
+> [!NOTE]
+> Without your own keys, the build is signed with the public test keys. It cannot be installed over
+> our releases without wiping data.
+
 ## Device specifications
 
 Basic   | Spec Sheet
